@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>شفاء ديزاد — البحث عن الأدوية في الجزائر</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand">
+    <div class="logo-icon">💊</div>
+    <span>شفاء<span style="color:var(--primary)">ديزاد</span></span>
+  </a>
+  <ul class="navbar-links">
+    <li><a href="index.html" class="active">الرئيسية</a></li>
+    <li><a href="pages/search.html">بحث عن دواء</a></li>
+    <li><a href="pages/pharmacies.html">الصيدليات</a></li>
+    <li><a href="pages/donations.html">التضامن الصحي</a></li>
+    <li><a href="pages/pricing.html">الاشتراكات</a></li>
+    <li><a href="pages/contact.html">تواصل معنا</a></li>
+  </ul>
+  <div class="navbar-actions">
+    <a href="pages/dashboard/pharmacy.html" class="btn btn-ghost btn-sm">لوحة الصيدلية</a>
+    <a href="pages/dashboard/med-rep.html"  class="btn btn-primary btn-sm">بوابة المندوب</a>
+  </div>
+  <button class="navbar-toggle" id="navbar-toggle" aria-label="القائمة">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">🏠 الرئيسية</a>
+  <a href="pages/search.html">🔍 بحث عن دواء</a>
+  <a href="pages/pharmacies.html">🏥 الصيدليات</a>
+  <a href="pages/donations.html">🎁 التضامن الصحي</a>
+  <a href="pages/pricing.html">💳 الاشتراكات</a>
+  <a href="pages/contact.html">📞 تواصل معنا</a>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge animate-up">🇩🇿 منصة الأدوية الجزائرية الأولى</div>
+      <h1 class="hero-title animate-up anim-delay-1">
+        ابحث عن <span>دوائك في الجزائر</span><br>بسهولة وسرعة
+      </h1>
+      <p class="hero-sub animate-up anim-delay-2">
+        اعثر على الأدوية المتاحة في صيدليات قريبة منك عبر 58 ولاية جزائرية، واحجز مباشرة عبر الإنترنت
+      </p>
+
+      <form class="search-box animate-up anim-delay-3" id="hero-search-form" style="position:relative">
+        <span style="font-size:1.1rem;color:var(--muted);padding:0 0.25rem">🔍</span>
+        <input type="text" id="hero-search-input" class="search-input" placeholder="ابحث عن دواء، مكوّن، أو اسم تجاري..." autocomplete="off">
+        <div class="search-divider"></div>
+        <select id="hero-search-type" class="search-type">
+          <option value="">جميع الأنواع</option>
+          <option value="medicine">دواء</option>
+          <option value="device">جهاز طبي</option>
+          <option value="parapharmacy">شبه صيدلاني</option>
+          <option value="emergency">طوارئ</option>
+        </select>
+        <button type="submit" class="btn btn-primary">بحث</button>
+        <ul id="search-suggestions" hidden style="position:absolute;top:100%;right:0;left:0;background:white;border:1px solid var(--border);border-radius:var(--radius);margin-top:0.25rem;box-shadow:var(--shadow);list-style:none;z-index:10;max-height:220px;overflow-y:auto"></ul>
+      </form>
+
+      <style>
+        #search-suggestions li { padding:0.6rem 1rem; cursor:pointer; transition:background var(--transition); font-size:0.9rem; }
+        #search-suggestions li:hover { background:var(--muted-bg); }
+      </style>
+
+      <div class="hero-stats animate-up anim-delay-4">
+        <div class="hero-stat"><strong id="stat-pharmacies">488</strong><span>صيدلية</span></div>
+        <div class="hero-stat"><strong id="stat-wilayas">58</strong><span>ولاية</span></div>
+        <div class="hero-stat"><strong id="stat-medicines">12,400</strong><span>دواء مسجل</span></div>
+        <div class="hero-stat"><strong id="stat-searches">+1,200</strong><span>بحث يومياً</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="section" style="background:white">
+  <div class="container">
+    <div class="section-header animate-up">
+      <span class="section-label">التصنيفات</span>
+      <h2>تصفح حسب التصنيف</h2>
+      <p>اختر التصنيف المناسب للعثور على ما تحتاجه بسرعة</p>
+    </div>
+    <div class="categories-grid" id="categories-grid">
+      <!-- JS loaded -->
+      <div class="skeleton" style="height:130px;border-radius:var(--radius-lg)"></div>
+      <div class="skeleton" style="height:130px;border-radius:var(--radius-lg)"></div>
+      <div class="skeleton" style="height:130px;border-radius:var(--radius-lg)"></div>
+      <div class="skeleton" style="height:130px;border-radius:var(--radius-lg)"></div>
+      <div class="skeleton" style="height:130px;border-radius:var(--radius-lg)"></div>
+      <div class="skeleton" style="height:130px;border-radius:var(--radius-lg)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Popular medicines -->
+<section class="section">
+  <div class="container">
+    <div class="section-header animate-up">
+      <span class="section-label">الأكثر طلباً</span>
+      <h2>أدوية شائعة ومتوفرة</h2>
+      <p>أكثر الأدوية المطلوبة والمتوفرة الآن في صيدليات قريبة</p>
+    </div>
+    <div class="grid-3" id="popular-grid">
+      <div class="skeleton" style="height:160px;border-radius:var(--radius-lg)"></div>
+      <div class="skeleton" style="height:160px;border-radius:var(--radius-lg)"></div>
+      <div class="skeleton" style="height:160px;border-radius:var(--radius-lg)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Donations preview -->
+<section class="section" style="background:white">
+  <div class="container">
+    <div class="section-header animate-up">
+      <span class="section-label">التضامن الصحي</span>
+      <h2>تبرعات طبية حديثة</h2>
+      <p>ساهم في مساعدة المحتاجين بالتبرع بالمعدات الطبية غير المستعملة</p>
+    </div>
+    <div class="grid-3" id="donations-preview">
+      <div class="skeleton" style="height:110px;border-radius:var(--radius-lg)"></div>
+      <div class="skeleton" style="height:110px;border-radius:var(--radius-lg)"></div>
+      <div class="skeleton" style="height:110px;border-radius:var(--radius-lg)"></div>
+    </div>
+    <div style="text-align:center;margin-top:2rem">
+      <a href="pages/donations.html" class="btn btn-outline btn-lg">عرض جميع التبرعات</a>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="section">
+  <div class="container">
+    <div class="section-header animate-up">
+      <span class="section-label">لماذا شفاء ديزاد؟</span>
+      <h2>مميزات المنصة</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card animate-up anim-delay-1">
+        <div class="feature-icon" style="background:var(--primary-light);color:var(--primary)">🔍</div>
+        <div class="feature-title">بحث فوري وذكي</div>
+        <div class="feature-desc">ابحث عن أي دواء بالاسم أو المكوّن وتحقق من توفره في الصيدليات القريبة منك فوراً</div>
+      </div>
+      <div class="feature-card animate-up anim-delay-2">
+        <div class="feature-icon" style="background:var(--secondary-light);color:var(--secondary)">📍</div>
+        <div class="feature-title">تغطية 58 ولاية</div>
+        <div class="feature-desc">شبكة متكاملة من الصيدليات عبر كامل التراب الجزائري للعثور على دوائك بسهولة</div>
+      </div>
+      <div class="feature-card animate-up anim-delay-3">
+        <div class="feature-icon" style="background:hsl(262,83%,95%);color:hsl(262,83%,58%)">🔔</div>
+        <div class="feature-title">تنبيهات المخزون</div>
+        <div class="feature-desc">نظام تنبيهات ذكي يُعلمك فور توفر الدواء الذي تبحث عنه في صيدلية قريبة منك</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+  <div class="container">
+    <div class="cta-banner animate-up">
+      <h2>انضم إلى شبكة الصيدليات</h2>
+      <p>سجّل صيدليتك الآن وابدأ في استقبال الحجوزات الإلكترونية وإدارة مخزونك بكفاءة</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <a href="pages/pricing.html" class="btn btn-white btn-lg">عرض الباقات</a>
+        <a href="pages/dashboard/pharmacy.html" class="btn btn-lg" style="background:rgba(255,255,255,0.15);color:white;border:1.5px solid rgba(255,255,255,0.3)">لوحة التحكم</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">💊 شفاء ديزاد</div>
+        <p class="footer-desc">منصة البحث عن الأدوية في الجزائر. نربط المرضى بالصيدليات عبر 58 ولاية.</p>
+      </div>
+      <div>
+        <div class="footer-title">روابط سريعة</div>
+        <ul class="footer-links">
+          <li><a href="pages/search.html">بحث عن دواء</a></li>
+          <li><a href="pages/pharmacies.html">دليل الصيدليات</a></li>
+          <li><a href="pages/donations.html">التضامن الصحي</a></li>
+          <li><a href="pages/pricing.html">الاشتراكات</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">للمهنيين</div>
+        <ul class="footer-links">
+          <li><a href="pages/dashboard/pharmacy.html">لوحة الصيدلية</a></li>
+          <li><a href="pages/dashboard/med-rep.html">بوابة المندوب</a></li>
+          <li><a href="pages/contact.html">تواصل معنا</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 شفاء ديزاد — جميع الحقوق محفوظة</div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>
